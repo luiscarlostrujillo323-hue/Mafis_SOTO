@@ -1,0 +1,63 @@
+/*
+Fechs: tarda un poco en ir al servidor y volver, el .then es la herramienta
+que espera a que fetch termine y dice "Ok, ya terminaste, entonces haz esto ahora"
+
+QUE ES POST?:Es un metodo http, usado para crear datos, enviar información desde el cliente al backend, enviar JSON, formularios, archivos, etc.
+
+Cuando creas un nuevo activo en tu aplicación etas usando post 
+
+
+QUE ENVIA POST?: Envia un body(Cuerpo) que contiene la información que quieren guardar
+
+
+QUE HACE FLASK CON ESE BODY?: FLASK RECIBE LA PETICIÓN Y TE DA ACCESO A ELLA, USANDO UN OBJETO QUE SE LLAMA "REQUEST"
+
+REQUEST: !pedido!
+
+OBJETO: clave-valor 
+
+Como lees ese body con REQUEST?= 
+
+@app.route('/Activos', methods=['POST']) #ES UN DECORDADOR DE FLASK, QUE ASOCIA LA FUNCIÓN "CREAR ACTIVOS", CON LA URL "ACTIVOS", ES DECIR, QUE ESA FUNCION, SOLO DEBE EJECUTARSE CUANDO SE RECIBE UNA SOLICITUD POST
+
+def crear_Activos(): #Define la función de python cunado se ejecuta la ruta 
+
+data=request.get_json( # Recupera los datos, es decir, el nuevo activo que el cliente envio en el cuerpo de la solicitud
+
+con = get_connection() #Establece la conexión con la base de datos
+
+
+"""CREAR ACTIVOS POR EL MÉTODO POST"""
+@app.route('/Activos', methods=['POST']) #ES UN DECORDADOR DE FLASK, QUE ASOCIA LA FUNCIÓN "CREAR ACTIVOS", CON LA URL "ACTIVOS", ES DECIR, QUE ESA FUNCION, SOLO DEBE EJECUTARSE CUANDO SE RECIBE UNA SOLICITUD POST
+def crear_Activos(): #Define la función de python cunado se ejecuta la ruta 
+    data=request.get_json( # Recupera los datos, es decir, el nuevo activo que el cliente envio en el cuerpo de la solicitud
+    con = get_connection() #Establece la conexión con la base de datos
+    with conn.cursor() as cursor: #Crea un cursor apartir de la conexión, el cursor es el objeto que se utiliza, para ejecutar comandos SQL. El bloque with asegura el cursor, se cierre automaticamente después 
+    sql = "INSERT INTO Activos(nombreActivos, Ubicación, esatdos) VALUES (%, %s, %s)" #Define la consulta para insertar datos y el "%s" son ClaseHolders (marcadores de posición) qu e se remplzaran de forma segura por los valores de las variables.
+    cursor.execute(Sql,(data["nombreActivos"], data ['Ubicacion'], data ['estado'])) #Esta linea ejecura la consuñlta SQL que ya creamos y se pasan como dupla (previene ataques, de inyeccion de SQL )
+        conn.Commit() #permite guardar los cambios de forma permanente en la base de datos , cierra la conecion del with
+    conn.close() # cierra la conexion a la base de datos
+    return jsonify({"msg":"creado"}), 201 # retorma el mensaje en la pantalla
+    )
+
+
+
+    Que es sincronia o sincrono: sincronia significa una cosa debe terminar para que la siguiente pueda comenzar, el codigo se ejecuta en orden paso a paso, bloqueando la siguiente linea, ejemplo: llegan a una oanaderia cogen el pan llegan a la caja, luego esperan el turno luego te atienden, luego pagas luego de pagar alguien mas puede pedir 
+
+    que es asincrono: Es que las cosas pueden suceder sin esperar unas por otras, se pueden ejecutar en paralelo sin bloquear el resto, siguen haciendo otra cosa mientras algo toma tiempo
+
+
+REGLAS PARA GESTIONAR NUESTRO PROYECTO CON GIT Y GITHUB:
+
+1. Nunca toques cambios directamente en main, main es la version sagrada o principal.
+Es la version que esta en producción 
+
+2. El ciclo de vida profesional(the workflow)
+cada vez que vayas hacer algo (Arreglar un bug, crear un boton, cambiar un cor con pasos)
+
+    1. PASO SINCRONIZAR(start fresh)
+    Antes de empezar, asegurate de estar en main y tener lo ultimo.
+
+    
+
+*/
